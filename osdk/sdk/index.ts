@@ -1,22 +1,16 @@
-export {
-  advanceMarketEntryPhase,
-  fileInvestmentLicenseApplication,
-  registerEnterpriseWithTin,
-  updateComplianceRegistryStatus,
-  verifyStatuteCitation,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ComplianceRegistryEntry,
-  CultureFactRecord,
-  EnterpriseRegistrationRecord,
-  InvestmentLicenseApplication,
-  MarketEntryPhase,
-  StatuteCatalogEntry,
+  RepositoryAnchor,
+  Iso3166LaoConceptNode,
+  Iso3166LaoCrosswalkEdge,
+  Iso3166LaoReceipt,
+  Iso3166LaoSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

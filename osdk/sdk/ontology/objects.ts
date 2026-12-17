@@ -1,6 +1,6 @@
-export { ComplianceRegistryEntry } from './objects/ComplianceRegistryEntry.js';
-export { CultureFactRecord } from './objects/CultureFactRecord.js';
-export { EnterpriseRegistrationRecord } from './objects/EnterpriseRegistrationRecord.js';
-export { InvestmentLicenseApplication } from './objects/InvestmentLicenseApplication.js';
-export { MarketEntryPhase } from './objects/MarketEntryPhase.js';
-export { StatuteCatalogEntry } from './objects/StatuteCatalogEntry.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Iso3166LaoConceptNode } from './objects/Iso3166LaoConceptNode.js';
+export { Iso3166LaoCrosswalkEdge } from './objects/Iso3166LaoCrosswalkEdge.js';
+export { Iso3166LaoReceipt } from './objects/Iso3166LaoReceipt.js';
+export { Iso3166LaoSchemeEntry } from './objects/Iso3166LaoSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
