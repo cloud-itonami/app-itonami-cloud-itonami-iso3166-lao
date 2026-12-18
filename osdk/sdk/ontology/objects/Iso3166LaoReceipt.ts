@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StatuteCatalogEntry } from './StatuteCatalogEntry.js';
-import type { CultureFactRecord } from './CultureFactRecord.js';
+import type { Iso3166LaoSchemeEntry } from './Iso3166LaoSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MarketEntryPhase {
+export namespace Iso3166LaoReceipt {
   export type PropertyKeys =
-    | 'completionTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorPhaseId'
-    | 'isCompleted'
-    | 'phaseName'
-    | 'phaseOrder'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governingStatute: $SingleLinkAccessor<StatuteCatalogEntry>;
-    readonly informingFact: $SingleLinkAccessor<CultureFactRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166LaoSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletionTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completionTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace MarketEntryPhase {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace MarketEntryPhase {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorPhaseId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorPhaseId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'ReceiptId'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseOrder'
+     *   display name: 'RootCid'
      */
-    readonly phaseOrder: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace MarketEntryPhase {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MarketEntryPhase, MarketEntryPhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166LaoReceipt, Iso3166LaoReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MarketEntryPhase.Props = keyof MarketEntryPhase.Props,
-  > = $Osdk.Instance<MarketEntryPhase, OPTIONS, K>;
+    K extends keyof Iso3166LaoReceipt.Props = keyof Iso3166LaoReceipt.Props,
+  > = $Osdk.Instance<Iso3166LaoReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MarketEntryPhase.Props = keyof MarketEntryPhase.Props,
+    K extends keyof Iso3166LaoReceipt.Props = keyof Iso3166LaoReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MarketEntryPhase extends $ObjectTypeDefinition {
+export interface Iso3166LaoReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MarketEntryPhase';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166LaoReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MarketEntryPhase.ObjectSet;
-    props: MarketEntryPhase.Props;
-    linksType: MarketEntryPhase.Links;
-    strictProps: MarketEntryPhase.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MarketEntryPhase';
-    description: 'A discrete phase in the market-entry compliance pipeline, modeled from the phase.cljk state machine, tracking progression through statutory milestones.';
-    displayName: 'Market-Entry Phase';
+    objectSet: Iso3166LaoReceipt.ObjectSet;
+    props: Iso3166LaoReceipt.Props;
+    linksType: Iso3166LaoReceipt.Links;
+    strictProps: Iso3166LaoReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166LaoReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-LAO.';
+    displayName: 'ISO3166-LAO Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface MarketEntryPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingStatute: $ObjectMetadata.Link<StatuteCatalogEntry, false>;
-      informingFact: $ObjectMetadata.Link<CultureFactRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166LaoSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletionTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      completionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface MarketEntryPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface MarketEntryPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorPhaseId'
+       *   display name: 'OntologyVerificationState'
        */
-      governorPhaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'ReceiptId'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseOrder'
+       *   display name: 'RootCid'
        */
-      phaseOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface MarketEntryPhase extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MarketEntryPhase';
+    rid: 'ri.Iso3166LaoReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MarketEntryPhase = {
+export const Iso3166LaoReceipt = {
   type: 'object',
-  apiName: 'MarketEntryPhase',
+  apiName: 'Iso3166LaoReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MarketEntryPhase',
+    rid: 'ri.Iso3166LaoReceipt',
   },
-} satisfies MarketEntryPhase & { internalDoNotUseMetadata: { rid: string } } as MarketEntryPhase;
+} satisfies Iso3166LaoReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166LaoReceipt;

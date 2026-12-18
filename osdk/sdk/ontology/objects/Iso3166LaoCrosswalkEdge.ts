@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryPhase } from './MarketEntryPhase.js';
-import type { CultureFactRecord } from './CultureFactRecord.js';
+import type { Iso3166LaoConceptNode } from './Iso3166LaoConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StatuteCatalogEntry {
+export namespace Iso3166LaoCrosswalkEdge {
   export type PropertyKeys =
-    | 'citationReference'
-    | 'citationVerified'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'effectiveDate'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'issuingAuthority'
-    | 'statuteTitle'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly catalogedFacts: CultureFactRecord.ObjectSet;
-    readonly governedPhases: MarketEntryPhase.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166LaoConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CitationReference'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly citationReference: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CitationVerified'
+     *   display name: 'ConceptNodeId'
      */
-    readonly citationVerified: $PropType['boolean'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,21 +58,15 @@ export namespace StatuteCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -88,15 +82,33 @@ export namespace StatuteCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IssuingAuthority'
+     *   display name: 'MappingRelation'
      */
-    readonly issuingAuthority: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteTitle'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly statuteTitle: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace StatuteCatalogEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StatuteCatalogEntry, StatuteCatalogEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166LaoCrosswalkEdge, Iso3166LaoCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatuteCatalogEntry.Props = keyof StatuteCatalogEntry.Props,
-  > = $Osdk.Instance<StatuteCatalogEntry, OPTIONS, K>;
+    K extends keyof Iso3166LaoCrosswalkEdge.Props = keyof Iso3166LaoCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166LaoCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatuteCatalogEntry.Props = keyof StatuteCatalogEntry.Props,
+    K extends keyof Iso3166LaoCrosswalkEdge.Props = keyof Iso3166LaoCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StatuteCatalogEntry extends $ObjectTypeDefinition {
+export interface Iso3166LaoCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StatuteCatalogEntry';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166LaoCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StatuteCatalogEntry.ObjectSet;
-    props: StatuteCatalogEntry.Props;
-    linksType: StatuteCatalogEntry.Links;
-    strictProps: StatuteCatalogEntry.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'StatuteCatalogEntry';
-    description: 'A governed catalog entry for a primary statute or regulation relevant to market-entry compliance in Laos, including citation verification status.';
-    displayName: 'Statute Catalog Entry';
+    objectSet: Iso3166LaoCrosswalkEdge.ObjectSet;
+    props: Iso3166LaoCrosswalkEdge.Props;
+    linksType: Iso3166LaoCrosswalkEdge.Links;
+    strictProps: Iso3166LaoCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166LaoCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-LAO concepts to external registries.';
+    displayName: 'ISO3166-LAO Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,30 @@ export interface StatuteCatalogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      catalogedFacts: $ObjectMetadata.Link<CultureFactRecord, true>;
-      governedPhases: $ObjectMetadata.Link<MarketEntryPhase, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166LaoConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CitationReference'
+       *   display name: 'CanonicalTargetId'
        */
-      citationReference: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CitationVerified'
+       *   display name: 'ConceptNodeId'
        */
-      citationVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,21 +193,15 @@ export interface StatuteCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveDate'
+       *   display name: 'CrosswalkEdgeId'
        */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +217,33 @@ export interface StatuteCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuingAuthority'
+       *   display name: 'MappingRelation'
        */
-      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteTitle'
+       *   display name: 'OntologyVerificationState'
        */
-      statuteTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface StatuteCatalogEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.StatuteCatalogEntry';
+    rid: 'ri.Iso3166LaoCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StatuteCatalogEntry = {
+export const Iso3166LaoCrosswalkEdge = {
   type: 'object',
-  apiName: 'StatuteCatalogEntry',
+  apiName: 'Iso3166LaoCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StatuteCatalogEntry',
+    rid: 'ri.Iso3166LaoCrosswalkEdge',
   },
-} satisfies StatuteCatalogEntry & { internalDoNotUseMetadata: { rid: string } } as StatuteCatalogEntry;
+} satisfies Iso3166LaoCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166LaoCrosswalkEdge;
